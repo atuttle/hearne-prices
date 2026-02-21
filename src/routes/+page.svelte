@@ -137,26 +137,70 @@
 		</div>
 	</div>
 
-	<!-- Table -->
-	<div class="mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-6 lg:px-8">
+	<!-- Mobile cards (< sm) -->
+	<div class="mx-auto max-w-7xl px-4 py-4 sm:hidden">
+		<div class="space-y-2">
+			{#each filtered as item, i}
+				<div class="rounded-lg border border-gray-200 bg-white p-3 shadow-sm {i % 2 ? '' : ''}">
+					<div class="text-sm font-medium">
+						{#if item.url}
+							<a
+								href={item.url}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="text-amber-700 hover:text-amber-900 hover:underline"
+							>
+								{item.species}
+							</a>
+						{:else}
+							<span class="text-gray-900">{item.species}</span>
+						{/if}
+					</div>
+					<div class="mt-1 text-sm text-gray-600">{item.thicknesses.join(', ')}</div>
+					<div class="text-sm text-gray-600">{item.grades.join(', ')}</div>
+					<div class="mt-1 text-sm">
+						{#if item.inStock}
+							<span class="font-medium text-gray-900">{formatPrice(item)}</span>
+						{:else}
+							<span class="text-gray-400 italic">Not in stock</span>
+						{/if}
+					</div>
+				</div>
+			{/each}
+		</div>
+
+		{#if filtered.length === 0}
+			<div class="py-12 text-center">
+				<p class="text-gray-400">No items match your filters</p>
+				{#if hasFilters}
+					<button onclick={clearAll} class="mt-2 text-sm text-amber-600 hover:text-amber-800">
+						Clear all filters
+					</button>
+				{/if}
+			</div>
+		{/if}
+	</div>
+
+	<!-- Desktop table (>= sm) -->
+	<div class="mx-auto hidden max-w-7xl px-4 py-4 sm:block sm:px-6 sm:py-6 lg:px-8">
 		<div class="overflow-x-auto rounded-lg border border-gray-200 bg-white shadow-sm">
 			<table class="min-w-full divide-y divide-gray-200">
 				<thead>
 					<tr class="bg-gray-50">
 						<th
-							class="px-4 py-3 text-left text-xs font-semibold tracking-wider text-gray-500 uppercase sm:px-6"
+							class="px-6 py-3 text-left text-xs font-semibold tracking-wider text-gray-500 uppercase"
 							>Species</th
 						>
 						<th
-							class="px-4 py-3 text-left text-xs font-semibold tracking-wider text-gray-500 uppercase sm:px-6"
+							class="px-6 py-3 text-left text-xs font-semibold tracking-wider text-gray-500 uppercase"
 							>Thickness</th
 						>
 						<th
-							class="px-4 py-3 text-left text-xs font-semibold tracking-wider text-gray-500 uppercase sm:px-6"
+							class="px-6 py-3 text-left text-xs font-semibold tracking-wider text-gray-500 uppercase"
 							>Grade</th
 						>
 						<th
-							class="px-4 py-3 text-right text-xs font-semibold tracking-wider text-gray-500 uppercase sm:px-6"
+							class="px-6 py-3 text-right text-xs font-semibold tracking-wider text-gray-500 uppercase"
 							>Price / BF</th
 						>
 					</tr>
@@ -164,7 +208,7 @@
 				<tbody class="divide-y divide-gray-100">
 					{#each filtered as item, i}
 						<tr class="transition-colors hover:bg-amber-50/40 {i % 2 ? 'bg-gray-50/50' : ''}">
-							<td class="px-4 py-2.5 text-sm font-medium whitespace-nowrap sm:px-6">
+							<td class="px-6 py-2.5 text-sm font-medium whitespace-nowrap">
 								{#if item.url}
 									<a
 										href={item.url}
@@ -178,13 +222,13 @@
 									<span class="text-gray-900">{item.species}</span>
 								{/if}
 							</td>
-							<td class="px-4 py-2.5 text-sm text-gray-600 sm:px-6">
+							<td class="px-6 py-2.5 text-sm text-gray-600">
 								{item.thicknesses.join(', ')}
 							</td>
-							<td class="px-4 py-2.5 text-sm text-gray-600 sm:px-6">
+							<td class="px-6 py-2.5 text-sm text-gray-600">
 								{item.grades.join(', ')}
 							</td>
-							<td class="px-4 py-2.5 text-right text-sm whitespace-nowrap sm:px-6">
+							<td class="px-6 py-2.5 text-right text-sm whitespace-nowrap">
 								{#if item.inStock}
 									<span class="font-medium text-gray-900">{formatPrice(item)}</span>
 								{:else}
